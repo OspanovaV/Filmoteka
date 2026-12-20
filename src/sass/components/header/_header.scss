@@ -133,6 +133,18 @@ input[type="search"]::-webkit-search-results-decoration {
     box-sizing: border-box;
     padding-right: 24px;
 }
+// Браузер фарбує поле після вибору підказки автозаповнення.
+// Фон лишаємо прозорим, а текст білим, як і під час звичайного введення
+.form__input:-webkit-autofill,
+.form__input:-webkit-autofill:hover,
+.form__input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--secondary-txt);
+    caret-color: var(--secondary-txt);
+    transition: background-color 600000s 0s, color 600000s 0s;
+}
+.form__input:autofill {
+    background-color: transparent;
+}
 .form__btn {
     position: absolute;
     top: 0px;

@@ -103,3 +103,11 @@
         color: var(--btn-rating-bg);
     }
 }
+
+// Автозаповнення не має перефарбовувати поле пошуку в бібліотеці
+.filters__field:-webkit-autofill,
+.filters__field:-webkit-autofill:hover,
+.filters__field:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--primery-txt);
+    transition: background-color 600000s 0s, color 600000s 0s;
+}
