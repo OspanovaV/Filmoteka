@@ -216,7 +216,6 @@ cursor: pointer;
   font-size: 14px;
   line-height: 1.33;
   color: var(--primery-txt);
-  text-transform: uppercase;
 
   transition-property: transform, background-color;
   transition-duration: 250ms;
@@ -262,7 +261,6 @@ cursor: pointer;
   line-height: 1.33;
   color: var(--primery-txt);
   cursor: pointer;
-  text-transform: uppercase;
   transition-property: background-color, transform;
   transform-origin: left;
   transition-duration: 250ms;

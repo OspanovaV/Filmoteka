@@ -4,6 +4,7 @@ import './js/etcGenre';
 import { onCardFilmClick, LIBRARY_CHANGED } from './js/movieInfo';
 import { refs, onWatchedBtnClick } from './js/library/renderWatchedData';
 import onQueueBtnClick from './js/library/renderQueueData';
+import translateSavedFilms from './js/library/translateSavedFilms';
 
 refs.btnWatchedHeaderEl.addEventListener('click', onWatchedBtnClick);
 refs.btnQueueHeaderEl.addEventListener('click', onQueueBtnClick);
@@ -11,6 +12,7 @@ document.querySelector('.gallery').addEventListener('click', onCardFilmClick);
 document.addEventListener(LIBRARY_CHANGED, renderActiveList);
 
 onWatchedBtnClick();
+translateSavedFilms();
 
 function renderActiveList() {
   if (refs.btnQueueHeaderEl.classList.contains('is-active')) {

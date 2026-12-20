@@ -35,43 +35,43 @@ function createModalFilm(data) {
           <table class="modal-movie-table">
           <tbody>
             <tr>
-              <td class="modal-movie-table__item-name">Vote / Votes</td>
+              <td class="modal-movie-table__item-name">Рейтинг / голоси</td>
               <td class="modal-movie-table__item-value">
                 <span class="vote">${vote_average.toFixed(1) ?? ''}</span> / 
                 <span class="votes">${vote_count ?? ''}</span>
               </td>
             </tr>
             <tr>
-              <td class="modal-movie-table__item-name">Popularity</td>
+              <td class="modal-movie-table__item-name">Популярність</td>
               <td class="modal-movie-table__item-value">${popularity.toFixed(1) ?? ''}</td>
             </tr>
             <tr>
-              <td class="modal-movie-table__item-name">Original Title</td>
+              <td class="modal-movie-table__item-name">Оригінальна назва</td>
               <td class="modal-movie-table__item-value">${original_title ?? ''}</td>
             </tr>
             <tr>
-              <td class="modal-movie-table__item-name">Genre</td>
+              <td class="modal-movie-table__item-name">Жанр</td>
               <td class="modal-movie-table__item-value">${genreName ?? ''}</td>
             </tr>
           </tbody>
           </table>
 
-          <h3 class="modal-movie-about">ABOUT</h3>
+          <h3 class="modal-movie-about">Про фільм</h3>
           <p class="modal-movie-descr-movie">${overview ?? ''}</p>
         </div>
       
         <ul class="modal-movie__btn-list">
             <li>
-                <button class="btn-watched" id='btn-w' type="button">ADD TO WATCHED</button>
+                <button class="btn-watched" id='btn-w' type="button">Додати до переглянутих</button>
             </li>
             <li>
-                <button class="btn-watched hide" id='btn-rw' type="button">REMOVE FROM WATCHED</button>
+                <button class="btn-watched hide" id='btn-rw' type="button">Прибрати з переглянутих</button>
             </li>
             <li>
-                <button class="btn-queue" id='btn-q'  type="button">ADD TO QUEUE</button>
+                <button class="btn-queue" id='btn-q'  type="button">Додати до черги</button>
             </li>
             <li>
-                <button class="btn-queue hide" id='btn-rq' type="button">REMOVE FROM QUEUE</button>
+                <button class="btn-queue hide" id='btn-rq' type="button">Прибрати з черги</button>
             </li>
         </ul>
 
