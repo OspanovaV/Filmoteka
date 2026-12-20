@@ -39,6 +39,7 @@ export default function setupDialog(dialogEl) {
       dialogEl.showModal();
     },
     close: () => dialogEl.close(),
+    run: submit,
     onSubmit(form, action) {
       form.addEventListener('submit', e => {
         e.preventDefault();

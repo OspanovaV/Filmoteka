@@ -139,6 +139,18 @@ export default class theMovieDbApi {
     return pickDetails(fillFromEnglish(film, english && normalize(english, type)));
   }
 
+  // Спецвипуски (сезон 0) показуємо наприкінці
+  async fetchSeasons(id) {
+    const { seasons } = await this.request(`${TV}/${id}`);
+    const isSpecial = ({ season_number }) => season_number === 0;
+    return [...seasons.filter(season => !isSpecial(season)), ...seasons.filter(isSpecial)];
+  }
+
+  async fetchEpisodes(id, season) {
+    const { episodes } = await this.request(`${TV}/${id}/season/${season}`);
+    return episodes;
+  }
+
   async fetchTrailer({ id, media_type }) {
     const { results } = await this.request(`${media_type ?? MOVIE}/${id}/videos`, {
       include_video_language: 'uk,en',

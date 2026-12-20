@@ -2,7 +2,8 @@ import { Notify } from 'notiflix/build/notiflix-notify-aio';
 
 import setupDialog from '../dialog';
 import notifyError from '../notifyError';
-import { isSignedIn, notifyChanged } from '../library/store';
+import requireSignIn from '../account/requireSignIn';
+import { notifyChanged } from '../library/store';
 import { fetchGroups, recommendFilm } from './groupsApi';
 
 const dialogEl = document.querySelector('.recommend');
@@ -20,10 +21,7 @@ dialog.onSubmit(formEl, async ({ group, note }) => {
 });
 
 async function openRecommend(selectedFilm) {
-  if (!isSignedIn()) {
-    document.querySelector('.account-open').click();
-    return;
-  }
+  if (!requireSignIn()) return;
   const { groups } = await fetchGroups();
   film = selectedFilm;
   formEl.reset();

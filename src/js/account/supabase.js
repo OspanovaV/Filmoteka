@@ -12,3 +12,16 @@ export async function run(request) {
   if (error) throw error;
   return data;
 }
+
+const PAGE_SIZE = 500;
+
+// База віддає щонайбільше 1000 рядків за раз, тож довгі списки читаємо частинами
+export async function fetchAll(createRequest) {
+  const rows = [];
+  let page;
+  do {
+    page = await run(createRequest().range(rows.length, rows.length + PAGE_SIZE - 1));
+    rows.push(...page);
+  } while (page.length === PAGE_SIZE);
+  return rows;
+}

@@ -4,9 +4,10 @@ import theMovieDbApi from './fetchMovies';
 import createdCardFilm, { refsModal } from './markUpModal';
 import spinner from './preLoader';
 import notifyError from './notifyError';
-import { isSameFilm } from './mediaType';
+import { isSameFilm, getMediaType, TV } from './mediaType';
 import setupTrailerButton from './trailer';
 import setupRecommendButton from './groups/recommend';
+import setupEpisodes from './episodes/episodes';
 import { WATCHED, QUEUED, getFilms, setInList } from './library/store';
 import findFilmByIdLs from './library/findFilmByIdLs';
 
@@ -25,6 +26,7 @@ export default async function oneMovies(id, type) {
     createdCardFilm(film);
     setupTrailerButton(film, document.getElementById('btn-trailer'));
     setupRecommendButton(film, document.getElementById('btn-recommend'));
+    if (getMediaType(film) === TV) setupEpisodes(film, document.getElementById('episodes-box'));
 
     setupListButtons({
       film,

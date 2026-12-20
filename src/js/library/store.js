@@ -1,4 +1,4 @@
-import { supabase, run } from '../account/supabase';
+import { supabase, run, fetchAll } from '../account/supabase';
 import { getMediaType, isSameFilm } from '../mediaType';
 
 export const WATCHED = 'watched';
@@ -8,7 +8,6 @@ export const LIBRARY_CHANGED = 'library:changed';
 const LS_KEYS = { [WATCHED]: 'filmsWatched', [QUEUED]: 'filmsQueue' };
 const LS_USER_KEY = 'libraryUser';
 const CONFLICT = 'user_id,media_type,tmdb_id';
-const PAGE_SIZE = 500;
 
 // Без входу списки живуть лише в браузері. Після входу головна копія в базі,
 // а в браузері лежить окрема копія для кожної людини, щоб списки не змішувалися.
@@ -71,23 +70,16 @@ export async function setInList(list, film, isInList) {
   notifyChanged();
 }
 
-async function fetchRows(owner) {
-  const rows = [];
-  let page;
-  do {
-    page = await run(
-      supabase
-        .from('user_films')
-        .select('film,watched,queued')
-        .eq('user_id', owner)
-        .order('created_at')
-        .order('tmdb_id')
-        .order('media_type')
-        .range(rows.length, rows.length + PAGE_SIZE - 1)
-    );
-    rows.push(...page);
-  } while (page.length === PAGE_SIZE);
-  return rows;
+function fetchRows(owner) {
+  return fetchAll(() =>
+    supabase
+      .from('user_films')
+      .select('film,watched,queued')
+      .eq('user_id', owner)
+      .order('created_at')
+      .order('tmdb_id')
+      .order('media_type')
+  );
 }
 
 export async function pullLibrary() {

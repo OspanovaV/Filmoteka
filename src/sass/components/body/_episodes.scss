@@ -1,0 +1,72 @@
+.episodes-box p {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.episodes {
+    .dialog__title {
+        margin-right: 32px;
+        overflow-wrap: anywhere;
+    }
+}
+
+.episodes__progress:not(:empty) {
+    margin-bottom: 12px;
+}
+
+// Прокручується лише список, щоб заголовок і повідомлення про помилку були видні
+.episodes__list {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.season {
+    border-top: 1px solid #ddd;
+}
+
+.season__summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding-right: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.season__count {
+    flex-shrink: 0;
+    font-weight: 400;
+    color: var(--footer-txt);
+}
+
+.season__count--done {
+    font-weight: 500;
+    color: #1d7a34;
+}
+
+.season__body {
+    padding-bottom: 12px;
+}
+
+.season__episode {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+
+    input {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        margin: 0 10px 0 2px;
+        accent-color: var(--btn-rating-bg);
+    }
+
+    input:disabled + span {
+        color: var(--footer-txt);
+    }
+}
