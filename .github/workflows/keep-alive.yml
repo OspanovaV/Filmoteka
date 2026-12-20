@@ -1,0 +1,34 @@
+name: Keep database awake
+
+# Безкоштовний проєкт Supabase призупиняється після тижня з малою активністю,
+# а щоб цього не сталося, потрібно кілька запитів на день
+on:
+  schedule:
+    - cron: '23 5,13,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the database for the current time
+        env:
+          URL: https://ydkxwofzzsnsousnrbuq.supabase.co/rest/v1/rpc/keep_alive
+          # Публічний ключ, той самий, що й у src/js/account/supabase.js
+          KEY: sb_publishable_H14KTbLHyaY1zmO3B4o0IQ_jrGMvmA8
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 30 \
+            --retry 3 --retry-all-errors --retry-delay 10 \
+            -X POST "$URL" -H "apikey: $KEY" -H 'Content-Type: application/json' -d '{}'
+
+      # GitHub вимикає розклад у публічному репозиторії після 60 днів без змін.
+      # Повторне ввімкнення має відсувати цей строк
+      - name: Keep this schedule enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/keep-alive.yml/enable"
