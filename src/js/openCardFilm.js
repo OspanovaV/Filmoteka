@@ -1,57 +1,38 @@
-const cardFilm = document.querySelector('.gallery');
+const backdrop = document.querySelector('.backdrop-modal');
+let closeWatcher = null;
 
-const refsModal = {
-    modal: document.querySelector('.modal-movie'),
-    backdrop: document.querySelector('.backdrop-modal'),
-    };
+document.querySelector('.gallery').addEventListener('click', openCardFilm);
+document.querySelector('[data-modal-close]').addEventListener('click', closeCardFilm);
+backdrop.addEventListener('click', ({ target }) => {
+  if (target === backdrop) closeCardFilm();
+});
 
-cardFilm.addEventListener('click', openCardFilm);
+function openCardFilm(e) {
+  e.preventDefault();
+  const { classList } = e.target;
+  if (!classList.contains('info-title') && !classList.contains('poster')) return;
 
-refsModal.backdrop.addEventListener('click', closeModalClick);
+  backdrop.classList.remove('hide');
+  backdrop.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  document.addEventListener('keydown', closeByEscape);
 
-function openCardFilm (e) {
-    e.preventDefault();
-   
-    if (!e.target.classList.contains('info-title') && !e.target.classList.contains('poster')) {
-        return;
-    } 
-refsModal.backdrop.classList.remove('hide');
-refsModal.backdrop.classList.add('is-open');
-document.body.style.overflow = 'hidden';
-document.addEventListener('keydown', closeModalEsc);
-document.removeEventListener('click', closeModalEsc);
-
+  // Кнопка «Назад» на Android має закривати картку, а не весь застосунок
+  if ('CloseWatcher' in window) {
+    closeWatcher?.destroy();
+    closeWatcher = new CloseWatcher();
+    closeWatcher.onclose = closeCardFilm;
+  }
 }
 
-function closeModalEsc(evt) {
-
-    if (evt.code === "Escape") {
-
-    refsModal.backdrop.classList.remove('is-open');
-    document.removeEventListener('keydown', closeModalEsc);
-    document.body.style.overflow = 'visible';
-    }
-  };
-
-function closeModalClick(e){
-    const closeModal =  e.target.classList.contains('backdrop-modal');
-    if(!closeModal) {
-        return;
-    } else {
-        refsModal.backdrop.classList.remove('is-open');
-        document.body.style.overflow = 'visible';
-        document.removeEventListener('keydown', closeModalEsc);
-        document.removeEventListener('click', closeModalClick);
-    };
+function closeByEscape({ code }) {
+  if (code === 'Escape') closeCardFilm();
 }
 
-
-
-
-const btnClose = document.querySelector('[data-modal-close]');
-btnClose.addEventListener('click', () => {
-    refsModal.backdrop.classList.add('hide');
-    document.body.style.overflow = 'visible';
-})
-
-export {openCardFilm, closeModalEsc, closeModalClick}
+function closeCardFilm() {
+  backdrop.classList.remove('is-open');
+  document.body.style.overflow = 'visible';
+  document.removeEventListener('keydown', closeByEscape);
+  closeWatcher?.destroy();
+  closeWatcher = null;
+}
