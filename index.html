@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=uk><script type=module src=/Filmoteka/mylibrary.773cf3b6.js></script><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Фільмотека</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel=stylesheet><link rel=stylesheet href=/Filmoteka/Filmoteka.9469a18c.css><link rel="icon shortcut" href=/Filmoteka/film-dark.7effb517.svg type=image/svg><body>
+<!DOCTYPE html><html lang=uk><script type=module src=/Filmoteka/mylibrary.27240ec3.js></script><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Фільмотека</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel=stylesheet><link rel=stylesheet href=/Filmoteka/Filmoteka.edc63685.css><link rel="icon shortcut" href=/Filmoteka/film-dark.7effb517.svg type=image/svg><body>
 
       <header class="page__header page__header--home">
     <div class=container>
@@ -159,51 +159,72 @@
         </div>
         
 </div>
-      <dialog class=account aria-label=Акаунт>
-    <div class=account__body>
-        <button class=account__close type=button aria-label=Закрити>×</button>
+      <dialog class="account dialog" aria-label=Акаунт>
+    <div class=dialog__body>
+        <button class=dialog__close type=button aria-label=Закрити>×</button>
 
         <form class=account__login>
-            <h2 class=account__title>Вхід</h2>
-            <label class=account__label>Пошта
-                <input class=account__input type=email name=email autocomplete=username required>
+            <h2 class=dialog__title>Вхід</h2>
+            <label class=dialog__label>Пошта
+                <input class=dialog__input type=email name=email autocomplete=username required>
             </label>
-            <label class=account__label>Пароль
-                <input class=account__input type=password name=password autocomplete=current-password required>
+            <label class=dialog__label>Пароль
+                <input class=dialog__input type=password name=password autocomplete=current-password required>
             </label>
-            <button class=account__btn>Увійти</button>
+            <button class=dialog__btn>Увійти</button>
         </form>
 
         <div class="account__panel hide">
-            <h2 class=account__title>Мій акаунт</h2>
+            <h2 class=dialog__title>Мій акаунт</h2>
             <p class=account__email></p>
 
             <div class="account__import hide">
                 <p>На цьому пристрої збережено до входу: <span></span></p>
-                <button class=account__btn type=button>Перенести в мою бібліотеку</button>
+                <button class=dialog__btn type=button>Перенести в мою бібліотеку</button>
             </div>
 
             <form class=account__name>
-                <label class=account__label>Ім'я, яке бачить родина
-                    <input class=account__input name=name maxlength=40 autocomplete=nickname required>
+                <label class=dialog__label>Ім'я, яке бачить родина
+                    <input class=dialog__input name=name maxlength=40 autocomplete=nickname required>
                 </label>
-                <button class="account__btn account__btn--light">Зберегти ім'я</button>
+                <button class="dialog__btn dialog__btn--light">Зберегти ім'я</button>
             </form>
 
             <details class=account__details>
                 <summary>Змінити пароль</summary>
                 <form class=account__password>
-                    <label class=account__label>Новий пароль, щонайменше 8 символів
-                        <input class=account__input type=password name=password minlength=8 autocomplete=new-password required>
+                    <label class=dialog__label>Новий пароль, щонайменше 8 символів
+                        <input class=dialog__input type=password name=password minlength=8 autocomplete=new-password required>
                     </label>
-                    <button class="account__btn account__btn--light">Змінити</button>
+                    <button class="dialog__btn dialog__btn--light">Змінити</button>
                 </form>
             </details>
 
-            <button class=account__logout type=button>Вийти</button>
+            <button class="account__logout dialog__link" type=button>Вийти</button>
         </div>
 
-        <p class=account__error role=alert></p>
+        <p class=dialog__error role=alert></p>
+    </div>
+</dialog>
+
+      <dialog class="dialog recommend" aria-label="Порадити групі">
+    <div class=dialog__body>
+        <button class=dialog__close type=button aria-label=Закрити>×</button>
+        <h2 class=dialog__title>Порадити групі</h2>
+        <p class=recommend__film></p>
+
+        <form>
+            <label class=dialog__label>Група
+                <select class=dialog__input name=group required></select>
+            </label>
+            <label class=dialog__label>Коментар, якщо хочете
+                <textarea class="dialog__input dialog__input--text" name=note maxlength=500 rows=3></textarea>
+            </label>
+            <button class=dialog__btn>Порадити</button>
+        </form>
+        <p class="hide recommend__empty">У вас ще немає груп. Створити їх можна в розділі «Моя бібліотека», вкладка «Групи».</p>
+
+        <p class=dialog__error role=alert></p>
     </div>
 </dialog>
 
@@ -219,7 +240,7 @@
 </div>
 </section>
     </footer>
-    <script type=module src=/Filmoteka/Filmoteka.54058d3f.js></script>
+    <script type=module src=/Filmoteka/Filmoteka.407136cb.js></script>
 
   
  
