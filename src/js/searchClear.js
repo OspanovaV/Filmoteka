@@ -1,5 +1,8 @@
-// Кнопка ✕ у полі пошуку. Видно її, лише коли в полі щось є
-export default function setupSearchClear(input, onClear = () => {}) {
+// Кнопка ✕ у полі пошуку. За замовчуванням видно її, коли в полі щось є
+export default function setupSearchClear(
+  input,
+  { onClear = () => {}, isVisible = () => Boolean(input.value) } = {}
+) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'search-clear hide';
@@ -7,7 +10,7 @@ export default function setupSearchClear(input, onClear = () => {}) {
   button.textContent = '×';
   input.after(button);
 
-  const render = () => button.classList.toggle('hide', !input.value);
+  const render = () => button.classList.toggle('hide', !isVisible());
   input.addEventListener('input', render);
 
   button.addEventListener('click', () => {
@@ -15,6 +18,7 @@ export default function setupSearchClear(input, onClear = () => {}) {
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.focus();
     onClear();
+    render();
   });
   render();
   return render;

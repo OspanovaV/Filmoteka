@@ -23,6 +23,7 @@ const searchInput = refs.form.elements.search;
 const tabsEl = document.querySelector('.media-tabs');
 let genresByType = {};
 let isShowingSearch = false;
+let renderSearchIcon = () => {};
 
 async function load(request) {
   refs.falseresultMessage.classList.add('hide');
@@ -43,6 +44,7 @@ function search(query) {
   movieDbApi.setQuery(query);
   saveQueryTypeLs('getOneMovie');
   isShowingSearch = true;
+  renderSearchIcon();
   return load(() => movieDbApi.fetchMovieName());
 }
 
@@ -53,6 +55,7 @@ function showPopular(page) {
   saveCurrentPageLs(page);
   saveQueryTypeLs('getMovies');
   isShowingSearch = false;
+  renderSearchIcon();
   return load(() => movieDbApi.fetchMovies());
 }
 
@@ -104,10 +107,22 @@ async function init() {
 }
 
 tabsEl.addEventListener('click', onTabsClick);
-// Після очищення пошуку повертаємо популярне
-const renderSearchClear = setupSearchClear(searchInput, () => {
-  if (isShowingSearch) showPopular(1);
+// Поки текст ще не шукали, у полі лупа. Коли на екрані його результати, замість неї хрестик,
+// який повертає популярне
+const searchButton = refs.form.querySelector('.form__btn');
+const isSearchShown = () =>
+  isShowingSearch && Boolean(searchInput.value.trim()) && searchInput.value.trim() === movieDbApi.query;
+const renderSearchClear = setupSearchClear(searchInput, {
+  onClear: () => {
+    if (isShowingSearch) showPopular(1);
+  },
+  isVisible: isSearchShown,
 });
+renderSearchIcon = () => {
+  renderSearchClear();
+  searchButton.classList.toggle('hide', isSearchShown());
+};
+searchInput.addEventListener('input', renderSearchIcon);
 onFiltersChange(() => {
   searchInput.value = '';
   renderSearchClear();
