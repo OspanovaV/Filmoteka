@@ -1,50 +1,48 @@
+const BASE_URL = 'https://api.themoviedb.org/3/';
+const KEY = '9d0cbfdf54c935b25322d86e1e3b7dd0';
+
 export default class theMovieDbApi {
-    constructor(){
-  this.page = 1;
-  this.BASE_URL='https://api.themoviedb.org/3/';
-  this.MAIN_PAGE_URL = 'trending/movie/day';
-  this.KEY = '9d0cbfdf54c935b25322d86e1e3b7dd0';
-  this.INFO_URL = 'movie/';
-  this.SEARCH_URL = 'search/movie';
-  this.GENRE_URL = '/genre/movie/list';
-    this.FETCH_QUERY = '';
-}
+  constructor() {
+    this.page = 1;
+    this.query = '';
+  }
 
-async fetchMovies(){
-      
-    const fetchRequest = await fetch(`${this.BASE_URL}${this.MAIN_PAGE_URL}?api_key=${this.KEY}&page=${this.page}`);
-    const data = await fetchRequest.json();
-
-    return data;
-    
-}
-
-async fetchGenres(){
-    const genresRequest = await fetch(`${this.BASE_URL}${this.GENRE_URL}?api_key=${this.KEY}`);
-    const list = await genresRequest.json();
-    return list.genres;
-}
-
-async fetchOneMovie(id) {
-    const oneMovieRequest = await fetch(`${this.BASE_URL}movie/${id}?api_key=${this.KEY}&language=en-US`);
-    const dataOneMovie = await oneMovieRequest.json();
-    return dataOneMovie;
-}
-
-async fetchMovieName(searchName) {
-    const fetchResult = await fetch(`${this.BASE_URL}search/movie?api_key=${this.KEY}&language=en-US&include_adult=false&query=${this.FETCH_QUERY}&page=${this.page}`);
-    const oneSearchMovie = await fetchResult.json();
-    return oneSearchMovie;
-}
-getPage(){
-    return this.page;
+  async request(path, params = {}) {
+    const searchParams = new URLSearchParams({ api_key: KEY, ...params });
+    const response = await fetch(`${BASE_URL}${path}?${searchParams}`);
+    if (!response.ok) {
+      throw new Error(`TMDB: ${path} — HTTP ${response.status}`);
     }
-    
-setQuery(query) {
-    this.FETCH_QUERY = query
-}
+    return response.json();
+  }
 
-setPage(newPage){
+  fetchMovies() {
+    return this.request('trending/movie/day', { page: this.page });
+  }
+
+  async fetchGenres() {
+    const { genres } = await this.request('genre/movie/list');
+    return genres;
+  }
+
+  fetchOneMovie(id) {
+    return this.request(`movie/${id}`, { language: 'en-US' });
+  }
+
+  fetchMovieName() {
+    return this.request('search/movie', {
+      language: 'en-US',
+      include_adult: false,
+      query: this.query,
+      page: this.page,
+    });
+  }
+
+  setQuery(query) {
+    this.query = query;
+  }
+
+  setPage(newPage) {
     this.page = newPage;
+  }
 }
-};

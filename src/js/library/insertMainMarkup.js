@@ -1,10 +1,10 @@
 import { smartGenre } from '../createMainMarkup'
+import noImg from '../noImg'
 
 
 const libraryGallery = document.querySelector('.gallery')
 
 const imageURL = "https://image.tmdb.org/t/p/w500";
-const noImg ='https://pixabay.com/get/g8ff089af213f7f36d1b7fabc1c8d5536a6a1cfdce9fd273bb5b53f7689c1046d065883ec139843d5671e752c90fc7d25af4a0a10c6f515e8c575547e6ee6da5d_1280.jpg';
 
 
 function createOneObject(film){
@@ -28,7 +28,7 @@ return `
       <p class="film__genre">${genreInCard ? genreInCard : ''}</p>
         <button class="btn__etc ${arrayGenreInCard.length <= 3 ? 'hide' : ''}" type="button" data-all_ganre="${genreInString}">...</button>
       
-      <p class="date">${release_date.slice(0,4) ?? ''}
+      <p class="date">${release_date?.slice(0,4) ?? ''}
       </p>
       <div>
       <p class="rating">${vote_average.toFixed(1)}</p>

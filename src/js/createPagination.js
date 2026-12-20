@@ -2,6 +2,7 @@ import {movieDbApi} from "../index"
 import {insertCreatedObject} from './createMainMarkup';
 
 import spinner from './preLoader'
+import notifyError from './notifyError'
 import {filterResults} from "./keywordSearch"
 
 
@@ -91,7 +92,7 @@ function onPaginationClick(e) {
             .then(data => {
                 filterResults(data)
                 smoothScrool()
-        }).catch(console.error)
+        }).catch(notifyError)
     }
 
 }
@@ -103,12 +104,13 @@ async function movies() {
         const response = await movieDbApi.fetchMovies();
         insertCreatedObject(response.results)
         createPagination(response)
-        spinner.removeSpinner()
         smoothScrool()
 
     }catch(error){
-        console.log(error)
-    };
+        notifyError(error)
+    } finally {
+        spinner.removeSpinner()
+    }
 };
 
 function smoothScrool() {

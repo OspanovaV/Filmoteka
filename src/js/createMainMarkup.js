@@ -4,7 +4,7 @@ const refs = {
 
 import { filmGenre } from './genre'
 
-import noImg from "../img/no-img.jpg"
+import noImg from './noImg'
 const imageURL = "https://image.tmdb.org/t/p/w500";
 
 function createOneObject(film) {
@@ -27,7 +27,7 @@ return `
       <p class="film__genre">${genreInCard ? genreInCard : ''}</p>
       <button class="btn__etc ${arrayGenreInCard.length <= 3 ? 'hide' : ''}" type="button"
         data-all_ganre="${genreInString}">...</button>
-      <p class="date">${release_date.slice(0,4) ?? ''}
+      <p class="date">${release_date?.slice(0,4) ?? ''}
       </p>
     </div>
   </a>
