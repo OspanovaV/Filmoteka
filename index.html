@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=uk><script type=module src=/Filmoteka/mylibrary.7fcc2082.js></script><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Фільмотека</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel=stylesheet><link rel=stylesheet href=/Filmoteka/Filmoteka.5c0c9d7f.css><link rel="icon shortcut" href=/Filmoteka/film-dark.7effb517.svg type=image/svg><body>
+<!DOCTYPE html><html lang=uk><script type=module src=/Filmoteka/mylibrary.773cf3b6.js></script><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Фільмотека</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel=stylesheet><link rel=stylesheet href=/Filmoteka/Filmoteka.9469a18c.css><link rel="icon shortcut" href=/Filmoteka/film-dark.7effb517.svg type=image/svg><body>
 
       <header class="page__header page__header--home">
     <div class=container>
@@ -15,6 +15,9 @@
                 </li>
                 <li class=header__item>
                     <a href=/Filmoteka/mylibrary.html class=nav__link>Моя бібліотека</a>
+                </li>
+                <li class=header__item>
+                    <button class="account-open nav__link" type=button>Увійти</button>
                 </li>
             </ul>
             </nav>
@@ -156,6 +159,54 @@
         </div>
         
 </div>
+      <dialog class=account aria-label=Акаунт>
+    <div class=account__body>
+        <button class=account__close type=button aria-label=Закрити>×</button>
+
+        <form class=account__login>
+            <h2 class=account__title>Вхід</h2>
+            <label class=account__label>Пошта
+                <input class=account__input type=email name=email autocomplete=username required>
+            </label>
+            <label class=account__label>Пароль
+                <input class=account__input type=password name=password autocomplete=current-password required>
+            </label>
+            <button class=account__btn>Увійти</button>
+        </form>
+
+        <div class="account__panel hide">
+            <h2 class=account__title>Мій акаунт</h2>
+            <p class=account__email></p>
+
+            <div class="account__import hide">
+                <p>На цьому пристрої збережено до входу: <span></span></p>
+                <button class=account__btn type=button>Перенести в мою бібліотеку</button>
+            </div>
+
+            <form class=account__name>
+                <label class=account__label>Ім'я, яке бачить родина
+                    <input class=account__input name=name maxlength=40 autocomplete=nickname required>
+                </label>
+                <button class="account__btn account__btn--light">Зберегти ім'я</button>
+            </form>
+
+            <details class=account__details>
+                <summary>Змінити пароль</summary>
+                <form class=account__password>
+                    <label class=account__label>Новий пароль, щонайменше 8 символів
+                        <input class=account__input type=password name=password minlength=8 autocomplete=new-password required>
+                    </label>
+                    <button class="account__btn account__btn--light">Змінити</button>
+                </form>
+            </details>
+
+            <button class=account__logout type=button>Вийти</button>
+        </div>
+
+        <p class=account__error role=alert></p>
+    </div>
+</dialog>
+
 
 
     </main>
@@ -168,7 +219,7 @@
 </div>
 </section>
     </footer>
-    <script type=module src=/Filmoteka/Filmoteka.1eebcf0a.js></script>
+    <script type=module src=/Filmoteka/Filmoteka.54058d3f.js></script>
 
   
  
