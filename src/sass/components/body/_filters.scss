@@ -58,3 +58,18 @@
     text-align: center;
     color: var(--footer-txt);
 }
+
+.random-pick {
+    width: 100%;
+    max-width: 420px;
+    min-height: 44px;
+    padding: 0 20px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--secondary-txt);
+    background-color: var(--btn-rating-bg);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}

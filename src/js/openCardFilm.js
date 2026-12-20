@@ -10,8 +10,10 @@ backdrop.addEventListener('click', ({ target }) => {
 function openCardFilm(e) {
   e.preventDefault();
   const { classList } = e.target;
-  if (!classList.contains('info-title') && !classList.contains('poster')) return;
+  if (classList.contains('info-title') || classList.contains('poster')) showCard();
+}
 
+export function showCard() {
   backdrop.classList.remove('hide');
   backdrop.classList.add('is-open');
   document.body.style.overflow = 'hidden';
