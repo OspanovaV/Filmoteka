@@ -2,6 +2,7 @@ import { smartGenre } from '../createMainMarkup'
 import noImg from '../noImg'
 import { getMediaType, TV } from '../mediaType'
 import { findByTitle, getEmptyMessage } from './librarySearch'
+import { getRating } from './store'
 
 
 const libraryGallery = document.querySelector('.gallery')
@@ -20,6 +21,7 @@ function createOneObject(film){
   const id = escapeHtml(film.id);
   const year = escapeHtml(film.release_date?.slice(0,4));
   const arrayGenreInCard = film.genres.map(ganre => escapeHtml(ganre.name));
+  const myRating = getRating(film);
   const genreInString = arrayGenreInCard.join(", ");
   const genreInCard = smartGenre(arrayGenreInCard, genreInString);
 
@@ -29,6 +31,7 @@ return `
   <a href=''>
   <div class="poster__thumb">
       ${getMediaType(film) === TV ? '<span class="poster__badge">Серіал</span>' : ''}
+      ${myRating ? `<span class="poster__badge poster__badge--mine">Ваша оцінка: ${myRating}</span>` : ''}
       ${poster_path ? 
       `<img class="poster" src="${imageURL}${poster_path}" alt="${title}"  />` : 
       `<img class="poster" src=${noImg} alt="${title}" />`

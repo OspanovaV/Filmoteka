@@ -288,6 +288,27 @@ cursor: pointer;
   }
 }
 
+.my-rating {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-weight: 500;
+  font-size: 14px;
+
+  select {
+    height: 44px;
+    min-width: 130px;
+    padding: 0 10px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--primery-txt);
+    background-color: var(--background-color);
+    border: 1px solid var(--primery-txt);
+    border-radius: 5px;
+  }
+}
+
 .more {
   @include mq(mobile-only) {
     padding: 4px;

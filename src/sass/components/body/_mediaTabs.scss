@@ -51,3 +51,10 @@
     // Клік має потрапляти на постер, щоб відкрилося вікно
     pointer-events: none;
 }
+
+.poster__badge--mine {
+    left: auto;
+    right: 12px;
+    color: var(--primery-txt);
+    background-color: var(--background-color);
+}

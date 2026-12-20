@@ -6,6 +6,7 @@ import spinner from './preLoader';
 import notifyError from './notifyError';
 import { isSameFilm, getMediaType, TV } from './mediaType';
 import setupTrailerButton from './trailer';
+import setupRating from './rating';
 import setupRecommendButton from './groups/recommend';
 import setupEpisodes from './episodes/episodes';
 import { WATCHED, QUEUED, getFilms, setInList } from './library/store';
@@ -25,6 +26,7 @@ export default async function oneMovies(id, type) {
     const film = findFilmByIdLs(id, type) ?? (await movieDbApi.fetchOneMovie(id, type));
     createdCardFilm(film);
     setupTrailerButton(film, document.getElementById('btn-trailer'));
+    setupRating(film, document.getElementById('my-rating'));
     setupRecommendButton(film, document.getElementById('btn-recommend'));
     if (getMediaType(film) === TV) setupEpisodes(film, document.getElementById('episodes-box'));
 
