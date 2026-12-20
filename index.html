@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=uk><script type=module src=/Filmoteka/mylibrary.67cc7981.js></script><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Фільмотека</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel=stylesheet><link rel=stylesheet href=/Filmoteka/Filmoteka.0f3f5e5e.css><link rel="icon shortcut" href=/Filmoteka/film-dark.7effb517.svg type=image/svg><body>
+<!DOCTYPE html><html lang=uk><script type=module src=/Filmoteka/mylibrary.7fcc2082.js></script><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Фільмотека</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel=stylesheet><link rel=stylesheet href=/Filmoteka/Filmoteka.5c0c9d7f.css><link rel="icon shortcut" href=/Filmoteka/film-dark.7effb517.svg type=image/svg><body>
 
       <header class="page__header page__header--home">
     <div class=container>
@@ -26,7 +26,7 @@
                     <svg class=input__icon width=12 height=12><use href=/Filmoteka/icons-header.de7f34a4.svg#icon-search-input /></svg>
                 </button>   
             </div>
-            <p class="falseresult__message hide">Нічого не знайдено. Перевірте назву й спробуйте ще раз.</p>
+            <p class="falseresult__message hide">Нічого не знайдено. Спробуйте змінити назву або фільтри.</p>
         </form>
     </div>
 </header> 
@@ -37,6 +37,16 @@
     <button class=media-tabs__btn type=button data-type=movie aria-pressed=true>Фільми</button>
     <button class=media-tabs__btn type=button data-type=tv aria-pressed=false>Серіали</button>
 </div>
+
+        <form class=filters>
+    <select class=filters__field name=genre aria-label=Жанр>
+        <option value>Усі жанри</option>
+    </select>
+    <select class=filters__field name=year aria-label=Рік>
+        <option value>Усі роки</option>
+    </select>
+    <button class="filters__reset hide" type=button>Скинути</button>
+</form>
 
         <section class=section>
     <div class=container>
@@ -158,7 +168,7 @@
 </div>
 </section>
     </footer>
-    <script type=module src=/Filmoteka/Filmoteka.8ac562ed.js></script>
+    <script type=module src=/Filmoteka/Filmoteka.1eebcf0a.js></script>
 
   
  
