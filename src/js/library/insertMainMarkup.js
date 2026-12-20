@@ -1,6 +1,7 @@
 import { smartGenre } from '../createMainMarkup'
 import noImg from '../noImg'
 import { getMediaType, TV } from '../mediaType'
+import { findByTitle, getEmptyMessage } from './librarySearch'
 
 
 const libraryGallery = document.querySelector('.gallery')
@@ -47,9 +48,12 @@ return arrayImages.reduce((acc,film)=>acc + createOneObject(film)," ");
 };
 
 export function insertCreatedObject (arrayImages) {
-  const result = generateMarkup(arrayImages);
-  libraryGallery.innerHTML = result;
+  const found = findByTitle(arrayImages, document.querySelector('.library-search').value);
+  libraryGallery.innerHTML = generateMarkup(found);
 
+  const messageEl = document.querySelector('.library-message');
+  messageEl.textContent = getEmptyMessage(arrayImages, found);
+  messageEl.classList.toggle('hide', !messageEl.textContent);
 };
 
 export { libraryGallery }

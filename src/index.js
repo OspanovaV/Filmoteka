@@ -1,7 +1,6 @@
 import debounce from 'lodash.debounce';
 
 import theMovieDbApi from './js/fetchMovies';
-import { insertCreatedObject } from './js/createMainMarkup';
 import spinner from './js/preLoader';
 import notifyError from './js/notifyError';
 import { saveGenre } from './js/genre';
@@ -10,29 +9,23 @@ import translateSavedFilms from './js/library/translateSavedFilms';
 import './js/etcGenre';
 import './js/openCardFilm';
 import './js/modalFooter';
-import { refs, filterResults, onInputChange } from './js/keywordSearch';
-import {
-  createPagination,
-  getCurrentPageLs,
-  saveCurrentPageLs,
-  saveQueryTypeLs,
-} from './js/createPagination';
+import { refs, showResults, onInputChange } from './js/keywordSearch';
+import { getCurrentPageLs, saveCurrentPageLs, saveQueryTypeLs } from './js/createPagination';
 import { TV, getSelectedMediaType, saveSelectedMediaType } from './js/mediaType';
+import { fillGenres, getFilters, resetFilters, onFiltersChange } from './js/filters';
 
 const DEBOUNCE_DELAY = 300;
 
 const movieDbApi = new theMovieDbApi();
 const searchInput = refs.form.elements.search;
 const tabsEl = document.querySelector('.media-tabs');
+let genresByType = {};
 
-async function movies() {
+async function load(request) {
+  refs.falseresultMessage.classList.add('hide');
   spinner.startSpinner();
   try {
-    const response = await movieDbApi.fetchMovies();
-    saveGenre(await movieDbApi.fetchGenres());
-
-    insertCreatedObject(response.results);
-    createPagination(response);
+    showResults(await request());
   } catch (error) {
     notifyError(error);
   } finally {
@@ -40,18 +33,22 @@ async function movies() {
   }
 }
 
-async function search(query) {
-  refs.falseresultMessage.classList.add('hide');
-  spinner.startSpinner();
-  try {
-    movieDbApi.setPage(1);
-    movieDbApi.setQuery(query);
-    filterResults(await movieDbApi.fetchMovieName());
-  } catch (error) {
-    notifyError(error);
-  } finally {
-    spinner.removeSpinner();
-  }
+function search(query) {
+  resetFilters();
+  movieDbApi.setFilters(getFilters());
+  movieDbApi.setPage(1);
+  movieDbApi.setQuery(query);
+  saveQueryTypeLs('getOneMovie');
+  return load(() => movieDbApi.fetchMovieName());
+}
+
+// Популярне, а якщо вибрано фільтри, то популярне серед них
+function showPopular(page) {
+  movieDbApi.setFilters(getFilters());
+  movieDbApi.setPage(page);
+  saveCurrentPageLs(page);
+  saveQueryTypeLs('getMovies');
+  return load(() => movieDbApi.fetchMovies());
 }
 
 function selectMediaType(type) {
@@ -61,13 +58,20 @@ function selectMediaType(type) {
   tabsEl.querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', button.dataset.type === type);
   });
+  if (genresByType[type]) fillGenres(genresByType[type]);
 }
 
-function showPopular(page) {
-  movieDbApi.setPage(page);
-  saveCurrentPageLs(page);
-  saveQueryTypeLs('getMovies');
-  movies();
+async function loadGenres() {
+  try {
+    genresByType = await movieDbApi.fetchGenresByType();
+    const byId = new Map(
+      Object.values(genresByType).flat().map(genre => [genre.id, genre])
+    );
+    saveGenre([...byId.values()]);
+  } catch (error) {
+    // Без жанрів сайт працює, лише підписи й фільтр можуть бути неповними
+    console.error(error);
+  }
 }
 
 function onTabsClick({ target }) {
@@ -75,7 +79,6 @@ function onTabsClick({ target }) {
   if (!type || type === movieDbApi.type) return;
 
   selectMediaType(type);
-  refs.falseresultMessage.classList.add('hide');
   const query = searchInput.value.trim();
   if (query) search(query);
   else showPopular(1);
@@ -87,13 +90,23 @@ function onFormSubmit(e) {
   if (query) search(query);
 }
 
-selectMediaType(getSelectedMediaType());
-showPopular(getCurrentPageLs());
-translateSavedFilms();
+async function init() {
+  spinner.startSpinner();
+  await loadGenres();
+  selectMediaType(getSelectedMediaType());
+  await showPopular(getCurrentPageLs());
+  translateSavedFilms();
+}
 
 tabsEl.addEventListener('click', onTabsClick);
+onFiltersChange(() => {
+  searchInput.value = '';
+  showPopular(1);
+});
 refs.form.addEventListener('submit', onFormSubmit);
 refs.form.addEventListener('input', debounce(onInputChange, DEBOUNCE_DELAY));
 document.querySelector('.gallery').addEventListener('click', onCardFilmClick);
 
-export { movies, movieDbApi };
+init();
+
+export { movieDbApi };

@@ -4,6 +4,8 @@ const BASE_URL = 'https://api.themoviedb.org/3/';
 const KEY = '9d0cbfdf54c935b25322d86e1e3b7dd0';
 const LANGUAGE = 'uk-UA';
 const FALLBACK_LANGUAGE = 'en-US';
+// Сторінок після 500-ї TMDB не віддає, навіть якщо вони є в загальній кількості
+const MAX_PAGE = 500;
 
 // У серіалів TMDB називає ці поля інакше, ніж у фільмів
 function normalize(item, type) {
@@ -71,6 +73,7 @@ export default class theMovieDbApi {
     this.page = 1;
     this.query = '';
     this.type = MOVIE;
+    this.filters = {};
   }
 
   async request(path, params = {}) {
@@ -94,7 +97,8 @@ export default class theMovieDbApi {
 
   async requestList(path, params) {
     const { type } = this;
-    const data = await this.request(path, params);
+    const response = await this.request(path, params);
+    const data = { ...response, total_pages: Math.min(response.total_pages, MAX_PAGE) };
     const films = data.results.map(item => normalize(item, type));
     if (!films.some(hasUnreadableTitle)) return { ...data, results: films };
 
@@ -109,15 +113,21 @@ export default class theMovieDbApi {
   }
 
   fetchMovies() {
-    return this.requestList(`trending/${this.type}/day`, { page: this.page });
+    const { type, page } = this;
+    const { genre, year } = this.filters;
+    if (!genre && !year) return this.requestList(`trending/${type}/day`, { page });
+
+    const params = { page, sort_by: 'popularity.desc', include_adult: false };
+    if (genre) params.with_genres = genre;
+    if (year) params[type === TV ? 'first_air_date_year' : 'primary_release_year'] = year;
+    return this.requestList(`discover/${type}`, params);
   }
 
-  async fetchGenres() {
-    const lists = await Promise.all(
+  async fetchGenresByType() {
+    const [movie, tv] = await Promise.all(
       [MOVIE, TV].map(type => this.request(`genre/${type}/list`))
     );
-    const byId = new Map(lists.flatMap(({ genres }) => genres).map(genre => [genre.id, genre]));
-    return [...byId.values()];
+    return { [MOVIE]: movie.genres, [TV]: tv.genres };
   }
 
   async fetchOneMovie(id, type) {
@@ -154,6 +164,10 @@ export default class theMovieDbApi {
 
   setType(type) {
     this.type = type;
+  }
+
+  setFilters(filters) {
+    this.filters = filters;
   }
 }
 

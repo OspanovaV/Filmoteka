@@ -1,0 +1,60 @@
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 20px 0;
+
+    @include mq(tablet) {
+        margin-bottom: -20px;
+    }
+}
+
+.filters--library {
+    padding-top: 20px;
+
+    @include mq(tablet) {
+        padding-top: 40px;
+    }
+}
+
+.filters__field {
+    box-sizing: border-box;
+    flex: 1 1 130px;
+    max-width: 220px;
+    height: 44px;
+    padding: 0 12px;
+    font-family: inherit;
+    // Менший шрифт змушує iPhone наближати сторінку під час введення
+    font-size: 16px;
+    color: var(--primery-txt);
+    background-color: var(--background-color);
+    border: 1px solid var(--modal-title-txt);
+    border-radius: 5px;
+
+    &:focus-visible {
+        border-color: var(--btn-rating-bg);
+        outline: 1px solid var(--btn-rating-bg);
+    }
+}
+
+.filters__field--wide {
+    max-width: 420px;
+}
+
+.filters__reset {
+    height: 44px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--primery-txt);
+    text-decoration: underline;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.library-message {
+    padding: 20px 0;
+    text-align: center;
+    color: var(--footer-txt);
+}

@@ -3,7 +3,7 @@ import {insertCreatedObject} from './createMainMarkup';
 
 import spinner from './preLoader'
 import notifyError from './notifyError'
-import {filterResults} from "./keywordSearch"
+import {showResults} from "./keywordSearch"
 
 
 
@@ -90,7 +90,7 @@ function onPaginationClick(e) {
         movieDbApi.setPage(currentPage)
         movieDbApi.fetchMovieName()
             .then(data => {
-                filterResults(data)
+                showResults(data)
                 smoothScrool()
         }).catch(notifyError)
     }

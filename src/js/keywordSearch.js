@@ -1,4 +1,4 @@
-import { createPagination, clearPagination, saveQueryTypeLs } from './createPagination';
+import { createPagination, clearPagination } from './createPagination';
 import { insertCreatedObject } from './createMainMarkup';
 
 export const refs = {
@@ -6,16 +6,15 @@ export const refs = {
   falseresultMessage: document.querySelector('.falseresult__message'),
 };
 
-export function filterResults(searchMovie) {
-  insertCreatedObject(searchMovie.results);
-  saveQueryTypeLs('getOneMovie');
+export function showResults(response) {
+  insertCreatedObject(response.results);
 
-  if (searchMovie.total_results === 0) {
+  if (response.total_results === 0) {
     refs.falseresultMessage.classList.remove('hide');
     clearPagination();
     return;
   }
-  createPagination(searchMovie);
+  createPagination(response);
 }
 
 export function onInputChange(e) {

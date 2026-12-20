@@ -10,6 +10,7 @@ refs.btnWatchedHeaderEl.addEventListener('click', onWatchedBtnClick);
 refs.btnQueueHeaderEl.addEventListener('click', onQueueBtnClick);
 document.querySelector('.gallery').addEventListener('click', onCardFilmClick);
 document.addEventListener(LIBRARY_CHANGED, renderActiveList);
+document.querySelector('.library-search').addEventListener('input', renderActiveList);
 
 onWatchedBtnClick();
 translateSavedFilms();
