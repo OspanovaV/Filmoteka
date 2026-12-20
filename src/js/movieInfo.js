@@ -8,6 +8,7 @@ import removeStorageQueueFilm from './removeStorageQueueFilm';
 import spinner from './preLoader';
 import notifyError from './notifyError';
 import { isSameFilm } from './mediaType';
+import setupTrailerButton from './trailer';
 
 import getWatchedData from './library/getWatchedData';
 import getQueueData from './library/getQueueData';
@@ -28,6 +29,7 @@ export default async function oneMovies(id, type) {
   try {
     const film = findFilmByIdLs(id, type) ?? (await movieDbApi.fetchOneMovie(id, type));
     createdCardFilm(film);
+    setupTrailerButton(film, document.getElementById('btn-trailer'));
 
     setupListButtons({
       film,

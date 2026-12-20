@@ -30,8 +30,9 @@ function createModalFilm(data) {
       `<img class="poster" src="${imageURL}${poster_path}" alt="${title}"  />` : 
       `<img class="poster" src=${noImg} alt="${title}" />`
       }
+      <button class="btn-trailer hide" id="btn-trailer" type="button"></button>
       </div>
-      
+
       <div class="modal-movie-cont__data">
 
         <div class="modal-movie-cont__about">

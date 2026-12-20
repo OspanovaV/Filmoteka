@@ -51,6 +51,21 @@ function fillFromEnglish(film, english) {
   };
 }
 
+// Український трейлер, потім український тизер, і лише тоді англійські
+const TRAILER_PRIORITY = ['uk Trailer', 'uk Teaser', 'en Trailer', 'en Teaser'];
+
+function pickTrailer(videos) {
+  const rank = video => TRAILER_PRIORITY.indexOf(`${video.iso_639_1} ${video.type}`);
+  return videos
+    .filter(video => video.site === 'YouTube' && rank(video) !== -1)
+    .sort(
+      (a, b) =>
+        rank(a) - rank(b) ||
+        b.official - a.official ||
+        b.published_at.localeCompare(a.published_at)
+    )[0];
+}
+
 export default class theMovieDbApi {
   constructor() {
     this.page = 1;
@@ -112,6 +127,13 @@ export default class theMovieDbApi {
 
     const english = await this.requestEnglish(path);
     return pickDetails(fillFromEnglish(film, english && normalize(english, type)));
+  }
+
+  async fetchTrailer({ id, media_type }) {
+    const { results } = await this.request(`${media_type ?? MOVIE}/${id}/videos`, {
+      include_video_language: 'uk,en',
+    });
+    return pickTrailer(results);
   }
 
   fetchMovieName() {
