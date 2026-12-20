@@ -7,7 +7,7 @@ function saveGenre(genres) {
 }
 
 function getGenre() {
-    genres = JSON.parse(localStorage.getItem(LOCALSTORAGE_KEY));
+    genres = JSON.parse(localStorage.getItem(LOCALSTORAGE_KEY)) ?? [];
 }
 
 

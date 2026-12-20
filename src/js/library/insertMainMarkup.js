@@ -1,5 +1,6 @@
 import { smartGenre } from '../createMainMarkup'
 import noImg from '../noImg'
+import { getMediaType, TV } from '../mediaType'
 
 
 const libraryGallery = document.querySelector('.gallery')
@@ -15,9 +16,10 @@ function createOneObject(film){
 
 
 return `
-<li class="film-card" id = ${id}>
+<li class="film-card" id="${id}" data-type="${getMediaType(film)}">
   <a href=''>
   <div class="poster__thumb">
+      ${getMediaType(film) === TV ? '<span class="poster__badge">Серіал</span>' : ''}
       ${poster_path ? 
       `<img class="poster" src="${imageURL}${poster_path}" alt="${title}"  />` : 
       `<img class="poster" src=${noImg} alt="${title}" />`

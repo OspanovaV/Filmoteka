@@ -1,4 +1,5 @@
 import noImg from './noImg';
+import { getMediaType, TV } from './mediaType';
 
 const refsModal = {
   backdrop: document.querySelector('.backdrop-modal'),
@@ -16,7 +17,10 @@ function createModalFilm(data) {
       poster_path,
       vote_average,
       vote_count,
+      number_of_seasons,
+      number_of_episodes,
     } = data;
+    const isSeries = getMediaType(data) === TV;
     const genreName = genres.map(ganre => ganre.name).join(', ');
 
   return `
@@ -53,10 +57,14 @@ function createModalFilm(data) {
               <td class="modal-movie-table__item-name">Жанр</td>
               <td class="modal-movie-table__item-value">${genreName ?? ''}</td>
             </tr>
+            ${isSeries ? `<tr>
+              <td class="modal-movie-table__item-name">Сезони / серії</td>
+              <td class="modal-movie-table__item-value">${number_of_seasons ?? '?'} / ${number_of_episodes ?? '?'}</td>
+            </tr>` : ''}
           </tbody>
           </table>
 
-          <h3 class="modal-movie-about">Про фільм</h3>
+          <h3 class="modal-movie-about">${isSeries ? 'Про серіал' : 'Про фільм'}</h3>
           <p class="modal-movie-descr-movie">${overview ?? ''}</p>
         </div>
       

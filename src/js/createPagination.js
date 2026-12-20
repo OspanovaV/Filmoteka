@@ -155,4 +155,8 @@ function getCurrentPageLs() {
     }
 }
 
-export {createPagination, getCurrentPageLs, saveQueryTypeLs}
+function clearPagination() {
+    paginationEl.innerHTML = ''
+}
+
+export {createPagination, clearPagination, getCurrentPageLs, saveCurrentPageLs, saveQueryTypeLs}

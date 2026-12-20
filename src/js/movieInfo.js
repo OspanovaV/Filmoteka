@@ -7,6 +7,7 @@ import removeStorageWatchedFilm from './removeStorageWatchedFilm';
 import removeStorageQueueFilm from './removeStorageQueueFilm';
 import spinner from './preLoader';
 import notifyError from './notifyError';
+import { isSameFilm } from './mediaType';
 
 import getWatchedData from './library/getWatchedData';
 import getQueueData from './library/getQueueData';
@@ -19,13 +20,13 @@ const movieDbApi = new theMovieDbApi();
 export function onCardFilmClick(e) {
   const card = e.target.closest('.film-card');
   if (!card) return;
-  oneMovies(card.id);
+  oneMovies(card.id, card.dataset.type);
 }
 
-export default async function oneMovies(id) {
+export default async function oneMovies(id, type) {
   spinner.startSpinner();
   try {
-    const film = findFilmByIdLs(id) ?? (await movieDbApi.fetchOneMovie(id));
+    const film = findFilmByIdLs(id, type) ?? (await movieDbApi.fetchOneMovie(id, type));
     createdCardFilm(film);
 
     setupListButtons({
@@ -55,7 +56,7 @@ export default async function oneMovies(id) {
 
 function setupListButtons({ film, btnAdd, btnRemove, getFilms, add, remove }) {
   const render = () => {
-    const isInList = getFilms().some(({ id }) => id === film.id);
+    const isInList = getFilms().some(saved => isSameFilm(saved, film));
     btnAdd.classList.toggle('hide', isInList);
     btnRemove.classList.toggle('hide', !isInList);
   };
@@ -69,7 +70,7 @@ function setupListButtons({ film, btnAdd, btnRemove, getFilms, add, remove }) {
     onChange();
   });
   btnRemove.addEventListener('click', () => {
-    remove(film.id);
+    remove(film);
     onChange();
   });
   render();

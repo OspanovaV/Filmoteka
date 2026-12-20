@@ -8,13 +8,13 @@ import noImg from './noImg'
 const imageURL = "https://image.tmdb.org/t/p/w500";
 
 function createOneObject(film) {
-  const { title, genre_ids, poster_path, release_date, id } = film;
+  const { title, genre_ids, poster_path, release_date, id, media_type } = film;
   const arrayGenreInCard = filmGenre(genre_ids);
   const genreInString = arrayGenreInCard.join(", ");
   const genreInCard = smartGenre(arrayGenreInCard, genreInString);
 
 return `
-<li class="film-card" id = ${id}>
+<li class="film-card" id="${id}" data-type="${media_type}">
   <a href=''>
     <div class="poster__thumb">
       ${poster_path ? 

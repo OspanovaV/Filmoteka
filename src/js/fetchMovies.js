@@ -1,7 +1,41 @@
+import { MOVIE, TV } from './mediaType';
+
 const BASE_URL = 'https://api.themoviedb.org/3/';
 const KEY = '9d0cbfdf54c935b25322d86e1e3b7dd0';
 const LANGUAGE = 'uk-UA';
 const FALLBACK_LANGUAGE = 'en-US';
+
+// У серіалів TMDB називає ці поля інакше, ніж у фільмів
+function normalize(item, type) {
+  return {
+    ...item,
+    media_type: type,
+    title: item.title ?? item.name,
+    original_title: item.original_title ?? item.original_name,
+    release_date: item.release_date ?? item.first_air_date,
+  };
+}
+
+// Зберігаємо лише потрібне: місце в браузері обмежене, а в серіалів даних багато
+function pickDetails(film) {
+  return {
+    id: film.id,
+    media_type: film.media_type,
+    title: film.title,
+    original_title: film.original_title,
+    original_language: film.original_language,
+    release_date: film.release_date,
+    genres: film.genres,
+    overview: film.overview,
+    poster_path: film.poster_path,
+    popularity: film.popularity,
+    vote_average: film.vote_average,
+    vote_count: film.vote_count,
+    number_of_seasons: film.number_of_seasons,
+    number_of_episodes: film.number_of_episodes,
+    savedLanguage: LANGUAGE,
+  };
+}
 
 // Без перекладу TMDB повертає назву мовою оригіналу, наприклад гінді
 function hasUnreadableTitle({ title, original_title, original_language }) {
@@ -21,6 +55,7 @@ export default class theMovieDbApi {
   constructor() {
     this.page = 1;
     this.query = '';
+    this.type = MOVIE;
   }
 
   async request(path, params = {}) {
@@ -43,36 +78,44 @@ export default class theMovieDbApi {
   }
 
   async requestList(path, params) {
+    const { type } = this;
     const data = await this.request(path, params);
-    if (!data.results.some(hasUnreadableTitle)) return data;
+    const films = data.results.map(item => normalize(item, type));
+    if (!films.some(hasUnreadableTitle)) return { ...data, results: films };
 
     const english = await this.requestEnglish(path, params);
-    const englishById = new Map(english?.results.map(film => [film.id, film]));
+    const englishById = new Map(
+      english?.results.map(item => [item.id, normalize(item, type)])
+    );
     return {
       ...data,
-      results: data.results.map(film => fillFromEnglish(film, englishById.get(film.id))),
+      results: films.map(film => fillFromEnglish(film, englishById.get(film.id))),
     };
   }
 
   fetchMovies() {
-    return this.requestList('trending/movie/day', { page: this.page });
+    return this.requestList(`trending/${this.type}/day`, { page: this.page });
   }
 
   async fetchGenres() {
-    const { genres } = await this.request('genre/movie/list');
-    return genres;
+    const lists = await Promise.all(
+      [MOVIE, TV].map(type => this.request(`genre/${type}/list`))
+    );
+    const byId = new Map(lists.flatMap(({ genres }) => genres).map(genre => [genre.id, genre]));
+    return [...byId.values()];
   }
 
-  async fetchOneMovie(id) {
-    const path = `movie/${id}`;
-    const film = await this.request(path);
-    const isComplete = film.overview && !hasUnreadableTitle(film);
-    const result = isComplete ? film : fillFromEnglish(film, await this.requestEnglish(path));
-    return { ...result, savedLanguage: LANGUAGE };
+  async fetchOneMovie(id, type) {
+    const path = `${type}/${id}`;
+    const film = normalize(await this.request(path), type);
+    if (film.overview && !hasUnreadableTitle(film)) return pickDetails(film);
+
+    const english = await this.requestEnglish(path);
+    return pickDetails(fillFromEnglish(film, english && normalize(english, type)));
   }
 
   fetchMovieName() {
-    return this.requestList('search/movie', {
+    return this.requestList(`search/${this.type}`, {
       include_adult: false,
       query: this.query,
       page: this.page,
@@ -85,6 +128,10 @@ export default class theMovieDbApi {
 
   setPage(newPage) {
     this.page = newPage;
+  }
+
+  setType(type) {
+    this.type = type;
   }
 }
 

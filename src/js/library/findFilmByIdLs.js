@@ -1,8 +1,9 @@
-import getQueueData from "./getQueueData"
-import getWatchedData from "./getWatchedData"
+import getQueueData from './getQueueData';
+import getWatchedData from './getWatchedData';
+import { isSameFilm } from '../mediaType';
 
-export default function findFilmByIdLs(id) {
-    const films = [...getQueueData(), ...getWatchedData()]
-    const film = films.find((film) => film.id == id)
-    return film
+export default function findFilmByIdLs(id, type) {
+  return [...getQueueData(), ...getWatchedData()].find(film =>
+    isSameFilm(film, { id, media_type: type })
+  );
 }
