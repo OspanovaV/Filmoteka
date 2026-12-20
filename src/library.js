@@ -1,7 +1,9 @@
 import './js/modalFooter';
 import './js/openCardFilm';
 import './js/etcGenre';
-import { onCardFilmClick, LIBRARY_CHANGED } from './js/movieInfo';
+import './js/account/account';
+import { onCardFilmClick } from './js/movieInfo';
+import { LIBRARY_CHANGED } from './js/library/store';
 import { refs, onWatchedBtnClick } from './js/library/renderWatchedData';
 import onQueueBtnClick from './js/library/renderQueueData';
 import translateSavedFilms from './js/library/translateSavedFilms';

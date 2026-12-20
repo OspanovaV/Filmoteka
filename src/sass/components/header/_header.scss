@@ -61,8 +61,11 @@
         color: var(--secondary-txt);
     }
 }
-.header__item:last-child {
-    margin-left: 40px;
+.header__item + .header__item {
+    margin-left: 16px;
+    @include mq(tablet) {
+        margin-left: 40px;
+    }
 }
 .nav__link {
     padding: 2px;

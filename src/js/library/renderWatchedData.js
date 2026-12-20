@@ -1,4 +1,4 @@
-import getWatchedData from './getWatchedData';
+import { getFilms, WATCHED } from './store';
 import { insertCreatedObject } from './insertMainMarkup';
 export const refs = {
     btnWatchedHeaderEl: document.querySelector('.header__it--watched'),
@@ -8,6 +8,6 @@ export const refs = {
 export function onWatchedBtnClick (e) {
     refs.btnWatchedHeaderEl.classList.add('is-active');
     refs.btnQueueHeaderEl.classList.remove('is-active');
-    const arrayFilms = getWatchedData();
+    const arrayFilms = getFilms(WATCHED);
     insertCreatedObject(arrayFilms);
 }

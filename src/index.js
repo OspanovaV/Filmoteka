@@ -6,6 +6,7 @@ import notifyError from './js/notifyError';
 import { saveGenre } from './js/genre';
 import { onCardFilmClick } from './js/movieInfo';
 import translateSavedFilms from './js/library/translateSavedFilms';
+import './js/account/account';
 import './js/etcGenre';
 import './js/openCardFilm';
 import './js/modalFooter';

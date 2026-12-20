@@ -18,12 +18,14 @@
     "url": "https://github.com/goitacademy/parcel-project-template/issues"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "lodash.debounce": "^4.0.8",
     "modern-normalize": "^1.1.0",
     "notiflix": "^3.3.0"
   },
   "devDependencies": {
     "@parcel/transformer-sass": "^2.16.4",
+    "buffer": "^6.0.3",
     "parcel": "^2.16.4",
     "parcel-reporter-clean-dist": "^1.0.4",
     "posthtml-include": "^2.0.1"

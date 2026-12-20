@@ -1,17 +1,20 @@
 import theMovieDbApi, { LANGUAGE } from '../fetchMovies';
 import { getMediaType, isSameFilm } from '../mediaType';
-import { LIBRARY_CHANGED } from '../movieInfo';
-import getWatchedData from './getWatchedData';
-import getQueueData from './getQueueData';
+import {
+  WATCHED,
+  QUEUED,
+  LIBRARY_CHANGED,
+  getFilms,
+  replaceFilms,
+  isSignedIn,
+} from './store';
 
-const LISTS = [
-  ['filmsWatched', getWatchedData],
-  ['filmsQueue', getQueueData],
-];
+const LISTS = [WATCHED, QUEUED];
 
 // Фільми, збережені до появи української версії, лежать у браузері англійською
 export default async function translateSavedFilms() {
-  const outdated = LISTS.flatMap(([, getFilms]) => getFilms()).filter(
+  if (isSignedIn()) return;
+  const outdated = LISTS.flatMap(list => getFilms(list)).filter(
     film => film.savedLanguage !== LANGUAGE
   );
   if (!outdated.length) return;
@@ -27,13 +30,14 @@ export default async function translateSavedFilms() {
       console.error(error);
     }
   }
-  if (!translated.length) return;
+  // Поки перекладали, людина могла увійти, і списки вже інші
+  if (!translated.length || isSignedIn()) return;
 
-  LISTS.forEach(([key, getFilms]) => {
-    const films = getFilms().map(
+  LISTS.forEach(list => {
+    const films = getFilms(list).map(
       film => translated.find(done => isSameFilm(done, film)) ?? film
     );
-    localStorage.setItem(key, JSON.stringify(films));
+    replaceFilms(list, films);
   });
   document.dispatchEvent(new CustomEvent(LIBRARY_CHANGED));
 }
