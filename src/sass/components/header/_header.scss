@@ -119,6 +119,18 @@ input[type="search"]::-webkit-search-results-button,
 input[type="search"]::-webkit-search-results-decoration {
   -webkit-appearance:none;
 }
+// Хрестик стоїть лівіше від кнопки пошуку
+.input__overlay .search-clear {
+    right: 18px;
+    width: 32px;
+    height: 100%;
+    font-size: 20px;
+    color: var(--secondary-txt);
+}
+.input__overlay .form__input {
+    box-sizing: border-box;
+    padding-right: 52px;
+}
 .form__btn {
     position: absolute;
     top: 0px;

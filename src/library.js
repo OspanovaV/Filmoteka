@@ -6,6 +6,7 @@ import { onCardFilmClick } from './js/movieInfo';
 import { WATCHED, QUEUED, LIBRARY_CHANGED, getFilms } from './js/library/store';
 import { insertCreatedObject } from './js/library/insertMainMarkup';
 import setPickFilms from './js/library/randomPick';
+import setupSearchClear from './js/searchClear';
 import translateSavedFilms from './js/library/translateSavedFilms';
 import { showGroups, hideGroups, renderGroups } from './js/groups/groupsView';
 
@@ -47,5 +48,6 @@ document.querySelector('.library-search').addEventListener('input', () => {
   else renderList();
 });
 
+setupSearchClear(document.querySelector('.library-search'));
 openTab(WATCHED);
 translateSavedFilms();

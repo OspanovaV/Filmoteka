@@ -13,6 +13,7 @@ import './js/modalFooter';
 import { refs, showResults, onInputChange } from './js/keywordSearch';
 import { getCurrentPageLs, saveCurrentPageLs, saveQueryTypeLs } from './js/createPagination';
 import { TV, getSelectedMediaType, saveSelectedMediaType } from './js/mediaType';
+import setupSearchClear from './js/searchClear';
 import { fillGenres, getFilters, resetFilters, onFiltersChange } from './js/filters';
 
 const DEBOUNCE_DELAY = 300;
@@ -21,6 +22,7 @@ const movieDbApi = new theMovieDbApi();
 const searchInput = refs.form.elements.search;
 const tabsEl = document.querySelector('.media-tabs');
 let genresByType = {};
+let isShowingSearch = false;
 
 async function load(request) {
   refs.falseresultMessage.classList.add('hide');
@@ -40,6 +42,7 @@ function search(query) {
   movieDbApi.setPage(1);
   movieDbApi.setQuery(query);
   saveQueryTypeLs('getOneMovie');
+  isShowingSearch = true;
   return load(() => movieDbApi.fetchMovieName());
 }
 
@@ -49,6 +52,7 @@ function showPopular(page) {
   movieDbApi.setPage(page);
   saveCurrentPageLs(page);
   saveQueryTypeLs('getMovies');
+  isShowingSearch = false;
   return load(() => movieDbApi.fetchMovies());
 }
 
@@ -100,8 +104,13 @@ async function init() {
 }
 
 tabsEl.addEventListener('click', onTabsClick);
+// Після очищення пошуку повертаємо популярне
+const renderSearchClear = setupSearchClear(searchInput, () => {
+  if (isShowingSearch) showPopular(1);
+});
 onFiltersChange(() => {
   searchInput.value = '';
+  renderSearchClear();
   showPopular(1);
 });
 refs.form.addEventListener('submit', onFormSubmit);
