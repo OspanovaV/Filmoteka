@@ -3,24 +3,47 @@ import './js/openCardFilm';
 import './js/etcGenre';
 import './js/account/account';
 import { onCardFilmClick } from './js/movieInfo';
-import { LIBRARY_CHANGED } from './js/library/store';
-import { refs, onWatchedBtnClick } from './js/library/renderWatchedData';
-import onQueueBtnClick from './js/library/renderQueueData';
+import { WATCHED, QUEUED, LIBRARY_CHANGED, getFilms } from './js/library/store';
+import { insertCreatedObject } from './js/library/insertMainMarkup';
 import translateSavedFilms from './js/library/translateSavedFilms';
+import { showGroups, hideGroups, renderGroups } from './js/groups/groupsView';
 
-refs.btnWatchedHeaderEl.addEventListener('click', onWatchedBtnClick);
-refs.btnQueueHeaderEl.addEventListener('click', onQueueBtnClick);
-document.querySelector('.gallery').addEventListener('click', onCardFilmClick);
-document.addEventListener(LIBRARY_CHANGED, renderActiveList);
-document.querySelector('.library-search').addEventListener('input', renderActiveList);
+const GROUPS = 'groups';
 
-onWatchedBtnClick();
-translateSavedFilms();
+const tabsEl = document.querySelector('.header__btns');
+let activeTab = WATCHED;
 
-function renderActiveList() {
-  if (refs.btnQueueHeaderEl.classList.contains('is-active')) {
-    onQueueBtnClick();
+function renderList() {
+  insertCreatedObject(getFilms(activeTab));
+}
+
+function refresh() {
+  if (activeTab === GROUPS) {
+    showGroups();
   } else {
-    onWatchedBtnClick();
+    hideGroups();
+    renderList();
   }
 }
+
+function openTab(tab) {
+  activeTab = tab;
+  tabsEl.querySelectorAll('[data-tab]').forEach(el => {
+    el.classList.toggle('is-active', el.dataset.tab === tab);
+  });
+  refresh();
+}
+
+tabsEl.addEventListener('click', ({ target }) => {
+  const tabEl = target.closest('[data-tab]');
+  if (tabEl) openTab(tabEl.dataset.tab);
+});
+document.querySelector('.gallery').addEventListener('click', onCardFilmClick);
+document.addEventListener(LIBRARY_CHANGED, refresh);
+document.querySelector('.library-search').addEventListener('input', () => {
+  if (activeTab === GROUPS) renderGroups();
+  else renderList();
+});
+
+openTab(WATCHED);
+translateSavedFilms();

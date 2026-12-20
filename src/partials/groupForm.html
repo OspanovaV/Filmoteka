@@ -1,0 +1,22 @@
+<dialog class="dialog group-form" aria-label="Група">
+    <div class="dialog__body">
+        <button class="dialog__close" type="button" aria-label="Закрити">&times;</button>
+        <h2 class="dialog__title"></h2>
+
+        <form>
+            <label class="dialog__label">Назва
+                <input class="dialog__input" name="name" maxlength="60" autocomplete="off" required>
+            </label>
+            <fieldset class="group-form__fieldset">
+                <legend>Хто в групі, крім вас</legend>
+                <div class="group-form__people"></div>
+                <p class="group-form__nobody">Поки нікого додати: в інших ще немає акаунтів.</p>
+            </fieldset>
+            <button class="dialog__btn" type="submit"></button>
+        </form>
+        <button class="dialog__link group-form__leave" type="button">Вийти з групи</button>
+        <button class="dialog__link group-form__delete" type="button">Видалити групу</button>
+
+        <p class="dialog__error" role="alert"></p>
+    </div>
+</dialog>

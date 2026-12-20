@@ -83,8 +83,7 @@ function createModalFilm(data) {
                 <button class="btn-queue hide" id='btn-rq' type="button">Прибрати з черги</button>
             </li>
         </ul>
-
-     
+        <button class="btn-recommend" id="btn-recommend" type="button">Порадити групі</button>
 
     </div>`;
 };

@@ -6,6 +6,7 @@ import spinner from './preLoader';
 import notifyError from './notifyError';
 import { isSameFilm } from './mediaType';
 import setupTrailerButton from './trailer';
+import setupRecommendButton from './groups/recommend';
 import { WATCHED, QUEUED, getFilms, setInList } from './library/store';
 import findFilmByIdLs from './library/findFilmByIdLs';
 
@@ -23,6 +24,7 @@ export default async function oneMovies(id, type) {
     const film = findFilmByIdLs(id, type) ?? (await movieDbApi.fetchOneMovie(id, type));
     createdCardFilm(film);
     setupTrailerButton(film, document.getElementById('btn-trailer'));
+    setupRecommendButton(film, document.getElementById('btn-recommend'));
 
     setupListButtons({
       film,

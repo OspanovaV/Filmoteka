@@ -11,8 +11,10 @@ export function findByTitle(films, text) {
   );
 }
 
-export function getEmptyMessage(films, found) {
-  if (!films.length) return 'Тут поки порожньо. Додайте щось із головної сторінки.';
+const EMPTY_LIST = 'Тут поки порожньо. Додайте щось із головної сторінки.';
+
+export function getEmptyMessage(films, found, emptyText = EMPTY_LIST) {
+  if (!films.length) return emptyText;
   if (!found.length) return 'У цьому списку нічого не знайдено.';
   return '';
 }

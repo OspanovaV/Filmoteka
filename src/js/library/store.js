@@ -32,8 +32,12 @@ function write(list, films, owner) {
   localStorage.setItem(keyFor(list, owner), JSON.stringify(films));
 }
 
-function notifyChanged() {
+export function notifyChanged() {
   document.dispatchEvent(new CustomEvent(LIBRARY_CHANGED));
+}
+
+export function getUserId() {
+  return userId;
 }
 
 export function isSignedIn() {

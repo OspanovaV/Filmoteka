@@ -1,0 +1,20 @@
+<dialog class="dialog recommend" aria-label="Порадити групі">
+    <div class="dialog__body">
+        <button class="dialog__close" type="button" aria-label="Закрити">&times;</button>
+        <h2 class="dialog__title">Порадити групі</h2>
+        <p class="recommend__film"></p>
+
+        <form>
+            <label class="dialog__label">Група
+                <select class="dialog__input" name="group" required></select>
+            </label>
+            <label class="dialog__label">Коментар, якщо хочете
+                <textarea class="dialog__input dialog__input--text" name="note" maxlength="500" rows="3"></textarea>
+            </label>
+            <button class="dialog__btn" type="submit">Порадити</button>
+        </form>
+        <p class="recommend__empty hide">У вас ще немає груп. Створити їх можна в розділі «Моя бібліотека», вкладка «Групи».</p>
+
+        <p class="dialog__error" role="alert"></p>
+    </div>
+</dialog>

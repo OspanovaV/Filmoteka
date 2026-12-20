@@ -1,0 +1,147 @@
+.groups {
+    padding: 20px 20px 0;
+    text-align: center;
+
+    @include mq(tablet) {
+        padding-top: 40px;
+    }
+}
+
+.groups:not(.hide) + .filters--library {
+    padding-top: 12px;
+}
+
+.groups__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.groups__btn,
+.groups__create {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    color: var(--primery-txt);
+    background-color: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.groups__btn {
+    border: 1px solid var(--primery-txt);
+
+    &[aria-pressed='true'] {
+        color: var(--secondary-txt);
+        background-color: var(--btn-rating-bg);
+        border-color: var(--btn-rating-bg);
+    }
+}
+
+.groups__create {
+    margin-top: 8px;
+    text-decoration: underline;
+}
+
+.groups__current {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--footer-txt);
+    overflow-wrap: anywhere;
+
+    button {
+        min-height: 44px;
+        font: inherit;
+        color: var(--primery-txt);
+        text-decoration: underline;
+        background-color: transparent;
+        cursor: pointer;
+    }
+}
+
+.recommendation {
+    margin-top: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    background-color: var(--footer-bg);
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+.recommendation__note {
+    margin-top: 4px;
+    white-space: pre-line;
+}
+
+.recommendation__remove {
+    min-height: 36px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--footer-txt);
+    text-decoration: underline;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.group-form__fieldset {
+    margin: 0 0 16px;
+    padding: 0;
+    border: none;
+
+    label {
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+
+    input {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+        accent-color: var(--btn-rating-bg);
+    }
+}
+
+.group-form__nobody {
+    margin-top: 8px;
+    color: var(--footer-txt);
+}
+
+.group-form__delete {
+    margin-left: 16px;
+}
+
+.recommend__film {
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.btn-recommend {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 12px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--primery-txt);
+    background-color: transparent;
+    border: 1px solid var(--primery-txt);
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--secondary-txt);
+        background-color: var(--body-second-txt);
+    }
+}
