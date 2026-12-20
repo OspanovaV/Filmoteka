@@ -2,6 +2,7 @@ import notifyError from '../notifyError';
 import { isSignedIn, getUserId } from '../library/store';
 import { isSameFilm } from '../mediaType';
 import { insertCreatedObject, libraryGallery } from '../library/insertMainMarkup';
+import setPickFilms from '../library/randomPick';
 import { fetchGroups, fetchGroupFilms, removeRecommendation } from './groupsApi';
 import { openGroupForm } from './groupForm';
 
@@ -77,7 +78,9 @@ export function renderGroups(message = getMessage()) {
     currentEl.querySelector('span').textContent = names.join(', ');
   }
 
-  insertCreatedObject(rows.map(({ film }) => film), message);
+  const films = rows.map(({ film }) => film);
+  setPickFilms(films);
+  insertCreatedObject(films, message);
   libraryGallery.querySelectorAll('.film-card').forEach(card => {
     const shown = { id: card.id, media_type: card.dataset.type };
     const row = rows.find(({ film }) => isSameFilm(film, shown));

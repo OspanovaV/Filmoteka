@@ -5,7 +5,7 @@ import './js/account/account';
 import { onCardFilmClick } from './js/movieInfo';
 import { WATCHED, QUEUED, LIBRARY_CHANGED, getFilms } from './js/library/store';
 import { insertCreatedObject } from './js/library/insertMainMarkup';
-import toggleRandomPick from './js/library/randomPick';
+import setPickFilms from './js/library/randomPick';
 import translateSavedFilms from './js/library/translateSavedFilms';
 import { showGroups, hideGroups, renderGroups } from './js/groups/groupsView';
 
@@ -19,11 +19,11 @@ function renderList() {
 }
 
 function refresh() {
-  toggleRandomPick(activeTab === QUEUED);
   if (activeTab === GROUPS) {
     showGroups();
   } else {
     hideGroups();
+    setPickFilms(activeTab === QUEUED ? getFilms(QUEUED) : []);
     renderList();
   }
 }
